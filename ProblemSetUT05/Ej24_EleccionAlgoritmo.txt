@@ -1,0 +1,72 @@
+===================================================================
+Ejercicio 24 — Eleccion de algoritmo segun contexto
+===================================================================
+
+a) Vector pequeño de 20 elementos casi ordenado.
+   ELEGIR: Insercion directa
+
+   Justificacion:
+   Con solo 20 elementos el costo cuadratico de O(n^2) no es relevante.
+   Insercion directa tiene comportamiento O(n) cuando el vector ya esta casi
+   ordenado: si la mayoria de los elementos ya estan en su lugar, el bucle
+   interno se ejecuta muy pocas veces (pocos desplazamientos). Ademas es
+   simple, estable y no usa memoria auxiliar. Quicksort o Heapsort tendrian
+   mayor overhead por la recursion/construccion del heap para tan pocos datos.
+
+   Ejemplo: si los 20 elementos tienen 1 o 2 fuera de lugar, insercion directa
+   hace ~21 comparaciones y 1-2 movimientos. Quicksort haria lo mismo con mas
+   llamadas recursivas.
+
+b) Vector de 1.000.000 de elementos en memoria.
+   ELEGIR: Quicksort (o Heapsort si se requiere garantia de peor caso)
+
+   Justificacion:
+   Con un millon de elementos los algoritmos cuadraticos (insercion, burbuja,
+   seleccion) son inviables: O(n^2) = 10^12 operaciones. Quicksort tiene
+   complejidad O(n log n) en promedio (~20 millones de operaciones) y es el
+   mas rapido en la practica para datos aleatorios debido a su buena localidad
+   de cache. Si el vector puede estar parcialmente ordenado y no se puede
+   tolerar el peor caso O(n^2), se prefiere Heapsort (O(n log n) garantizado)
+   o Quicksort con pivot aleatorio. Shellsort tambien es valido pero en la
+   practica Quicksort lo supera a esta escala.
+
+c) Claves enteras entre 0 y 9.
+   ELEGIR: Cuenta por distribucion
+
+   Justificacion:
+   El rango de valores es k=10 (solo 10 posibles valores: 0 al 9). Cuenta por
+   distribucion tiene complejidad O(n + k) = O(n + 10) = O(n), lo cual es
+   optimo y supera a cualquier algoritmo basado en comparaciones (cota
+   inferior O(n log n)). Requiere un arreglo auxiliar de solo 10 posiciones.
+   Es una solucion ideal para datos con rango acotado y pequeño.
+
+   Ejemplo con n=1000 elementos: cuenta distribucion hace ~1010 operaciones;
+   Quicksort haria ~10000. La diferencia se amplifica con n mayor.
+
+d) Datos con muchas claves repetidas donde importa mantener el orden original.
+   ELEGIR: Insercion directa (o Burbuja / Cuenta por distribucion)
+
+   Justificacion:
+   El requisito de mantener el orden relativo de claves iguales exige un
+   algoritmo ESTABLE. Entre los estables disponibles:
+   - Insercion directa: estable y eficiente cuando los datos estan casi
+     ordenados (comun cuando hay muchas repeticiones en grupos ya agrupados).
+   - Burbuja: estable pero con muchos intercambios innecesarios.
+   - Cuenta por distribucion: estable y O(n+k) si las claves son enteros
+     acotados.
+   Quicksort, Heapsort y Seleccion directa NO son estables en su version
+   basica, por lo que quedan descartados para este requerimiento.
+
+e) Conjunto mediano donde se busca mejorar insercion directa sin usar
+   algoritmos complejos.
+   ELEGIR: Shellsort
+
+   Justificacion:
+   Shellsort es una mejora directa de insercion directa: usa la misma logica
+   pero con saltos (gaps) decrecientes que mueven los elementos lejos de su
+   posicion destino con pocos intercambios. No requiere recursion ni
+   estructuras adicionales. Para conjuntos medianos (cientos a miles de
+   elementos) obtiene O(n^1.3) a O(n^1.5) en promedio segun la secuencia de
+   incrementos, lo cual es notablemente mejor que O(n^2). Es mas simple de
+   implementar y entender que Quicksort o Heapsort, y no tiene el overhead
+   recursivo de aquellos.

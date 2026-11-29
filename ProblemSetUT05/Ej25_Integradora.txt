@@ -1,0 +1,61 @@
+===================================================================
+Ejercicio 25 — Pregunta integradora
+===================================================================
+
+Por que la ordenacion es un problema fundamental en ciencias de la computacion
+------------------------------------------------------------------------------
+
+La ordenacion es considerada uno de los problemas fundamentales de la
+computacion porque es un prerequisito para resolver eficientemente una amplia
+variedad de problemas que de otra forma requeririan examinar todos los datos.
+Cuando un conjunto esta ordenado, operaciones que costarian O(n) se reducen a
+O(log n) o incluso O(1), transformando algoritmos impracticables en soluciones
+eficientes.
+
+Desde un punto de vista teorico, el problema de ordenar por comparaciones tiene
+una cota inferior demostrada de O(n log n), lo que lo convierte en un problema
+"completo" en su clase: cualquier algoritmo de ordenacion basado en
+comparaciones no puede hacer mejor que n log n en el caso general. Este
+resultado conecta la complejidad computacional con matematicas discretas
+(teoria de arboles de decision) y es uno de los teoremas clasicos del area.
+
+Tres aplicaciones donde ordenar es util ANTES de resolver otro problema
+-----------------------------------------------------------------------
+
+1. BUSQUEDA BINARIA
+   Sin ordenar: buscar un elemento en un arreglo de n datos requiere O(n)
+   comparaciones en el peor caso (busqueda lineal, revisar uno a uno).
+   Con el arreglo ordenado: la busqueda binaria encuentra cualquier elemento
+   en O(log n) comparaciones dividiendo el problema a la mitad en cada paso.
+   Para n=1.000.000 elementos: busqueda lineal -> hasta 1.000.000 pasos;
+   busqueda binaria -> maximo 20 pasos. El costo de ordenar una sola vez
+   se amortiza rapidamente si se hacen muchas busquedas.
+
+2. DETECCION DE DUPLICADOS
+   Sin ordenar: detectar si hay elementos repetidos en un conjunto requiere
+   comparar cada par de elementos -> O(n^2).
+   Con el conjunto ordenado: los duplicados quedan adyacentes, basta un
+   recorrido lineal O(n) para detectarlos. Aplicacion directa: limpiar listas
+   de correo (eliminar contactos duplicados), detectar IPs repetidas en logs
+   de acceso, encontrar versiones duplicadas de archivos.
+
+3. MERGE DE CONJUNTOS (UNION / INTERSECCION)
+   Sin ordenar: calcular la interseccion de dos conjuntos de n elementos
+   requiere O(n^2) si se compara cada elemento del primero contra todos del
+   segundo.
+   Con ambos conjuntos ordenados: la interseccion o union se calcula en O(n)
+   con el algoritmo de fusion (merge) de dos punteros. Esta es la base de los
+   JOIN de bases de datos relacionales: si las tablas estan indexadas (que es
+   esencialmente tenerlas ordenadas por la clave), el merge-join corre en
+   O(n + m) en lugar de O(n*m) del nested-loop join. Tambien es el nucleo de
+   merge sort, donde los subproblemas ordenados se fusionan eficientemente.
+
+Conclusion
+----------
+La ordenacion no es un fin en si mismo sino un facilitador: transforma
+estructuras desordenadas en estructuras con propiedades que otros algoritmos
+pueden explotar. Por eso aparece como subrutina en bases de datos, sistemas
+operativos (planificacion de procesos), compiladores (construccion de tablas
+de simbolos), computacion grafica (z-ordering, painter's algorithm),
+estadistica (mediana, percentiles) y practicamente cualquier sistema que
+manipule grandes volumenes de datos.

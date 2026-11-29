@@ -1,0 +1,69 @@
+===================================================================
+Ejercicio 23 — Tabla comparativa de metodos de ordenacion
+===================================================================
+
+Algoritmo          | Estrategia          | Mejor caso   | Peor caso    | Mem. aux. | Tipo de datos recomendado
+-------------------|---------------------|--------------|--------------|-----------|----------------------------------
+Insercion directa  | Insercion           | O(n)         | O(n^2)       | O(1)      | Vectores pequeños o casi ordenados
+Shellsort          | Insercion con saltos| O(n log n)   | O(n^2)       | O(1)      | Vectores medianos, datos generales
+Burbuja            | Intercambio         | O(n)         | O(n^2)       | O(1)      | Vectores pequeños, casi ordenados
+Seleccion directa  | Seleccion           | O(n^2)       | O(n^2)       | O(1)      | Cuando los movimientos son costosos
+Quicksort          | Intercambio/D&C     | O(n log n)   | O(n^2)       | O(log n)  | Uso general, grandes volumenes
+Heapsort           | Seleccion (heap)    | O(n log n)   | O(n log n)   | O(1)      | Cuando se necesita peor caso O(n log n)
+Cuenta distribucion| Enumeracion         | O(n + k)     | O(n + k)     | O(k)      | Enteros con rango acotado (k pequeño)
+Radix sort         | Distribucion/Digitos| O(d*(n+k))   | O(d*(n+k))   | O(n + k)  | Enteros o strings de longitud fija
+
+Referencias:
+  n = cantidad de elementos
+  k = rango de valores posibles (para cuenta distribucion)
+  d = numero de digitos, k = base numerica (para radix sort)
+
+Notas de cada algoritmo:
+---------------------------------------------------------------------------
+Insercion directa:
+  - Estable: SI
+  - Mejor caso: vector ya ordenado (O(n) comparaciones, 0 movimientos)
+  - Peor caso: vector en orden inverso (O(n^2) comparaciones y movimientos)
+  - Recomendado: vectores pequeños (<= 20 elementos) o casi ordenados
+
+Shellsort:
+  - Estable: NO
+  - Mejora insercion directa usando saltos grandes primero
+  - El orden exacto depende de la secuencia de incrementos elegida
+  - Con secuencia de Hibbard: O(n^(3/2)); con Sedgewick: O(n^(4/3))
+  - Recomendado: opcion intermedia cuando Quicksort es demasiado complejo
+
+Burbuja:
+  - Estable: SI
+  - Con optimizacion de corte anticipado: O(n) en mejor caso
+  - Realiza muchos intercambios -> costoso si mover datos es caro
+  - Recomendado: propositos educativos o vectores muy pequeños
+
+Seleccion directa:
+  - Estable: NO (en su version basica con array)
+  - Siempre O(n^2) comparaciones sin importar el estado del vector
+  - Ventaja: minimos movimientos (a lo sumo n-1 intercambios)
+  - Recomendado: cuando los movimientos son muy costosos (registros grandes)
+
+Quicksort:
+  - Estable: NO
+  - Peor caso O(n^2) con pivote siempre minimo o maximo (vector ordenado)
+  - En la practica el mas rapido para datos aleatorios
+  - Recomendado: uso general con grandes volumenes de datos en memoria
+
+Heapsort:
+  - Estable: NO
+  - O(n log n) garantizado en todos los casos
+  - Mayor constante oculta que Quicksort en la practica
+  - Recomendado: cuando la garantia de O(n log n) en el peor caso es critica
+
+Cuenta por distribucion:
+  - Estable: SI (implementacion estandar recorriendo de derecha a izquierda)
+  - Solo funciona con claves enteras en rango acotado
+  - Lineal pero requiere memoria adicional O(k)
+  - Recomendado: claves enteras en rango pequeño (ej: notas 0-100, edades)
+
+Radix sort:
+  - Estable: SI (si el algoritmo interno de cada pasada es estable)
+  - Ordena digito a digito, del menos al mas significativo (LSD) o viceversa
+  - Recomendado: numeros enteros o strings de longitud uniforme
